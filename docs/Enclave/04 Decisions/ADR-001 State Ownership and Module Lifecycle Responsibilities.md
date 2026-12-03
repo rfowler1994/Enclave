@@ -1,3 +1,5 @@
+**Status:** Accepted
+
 **Date:** 2026-11-24
 
 This is Enclave's current architectural plan, not a proposal. It establishes responsibilities and required behavior; implementation mechanisms remain undecided. Future changes should explicitly revise or supersede this decision.

@@ -8,20 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "fab0a4da77c4d4f1",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "09 References/External Research/State Ownership.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "State Ownership"
-            }
-          },
-          {
             "id": "fd24c8b72574432e",
             "type": "leaf",
             "state": {
@@ -41,16 +27,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "04 Decisions/ADR-001 State Ownership and Module Lifecycle Responsibilities.md",
+                "file": "03 Techincal/Vertical Slices/Slice 1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ADR-001 State Ownership and Module Lifecycle Responsibilities"
+              "title": "Slice 1"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -217,16 +203,22 @@
       "bases:Create new base": false
     }
   },
-  "active": "54f72cbd1f03502a",
+  "active": "bf1a8684b1f3508b",
   "lastOpenFiles": [
+    "04 Decisions/ADR-005 Vertical Slices and Evolutionary Development.md",
+    "03 Techincal/Vertical Slices/Slice 1.md",
+    "03 Techincal/Vertical Slices",
+    "04 Decisions/ADR-004 Persistence Behavior and Recovery.md",
+    "04 Decisions/ADR-003 Window Hosting and Workspace Panels.md",
+    "09 References/External Research/Vertical Slices.md",
+    "09 References/External Research/Window Definitions.md",
     "09 References/External Research/State Ownership.md",
     "09 References/External Research/Separation of Concerns.md",
     "09 References/External Research/Persistence Behavior.md",
     "00 Overview.md",
-    "Things to think about.md",
+    "04 Decisions/ADR-002 Separation of Concerns and Module Boundaries.md",
     "04 Decisions/ADR-001 State Ownership and Module Lifecycle Responsibilities.md",
-    "09 References/External Research/Vertical Slices.md",
-    "09 References/External Research/Window Definitions.md",
+    "Things to think about.md",
     "AGENTS.md",
     "01 Enclave/Enclave Overview.md",
     "01 Enclave/Modules.md",
@@ -240,20 +232,14 @@
     "02 Modules/Notes.md",
     "02 Modules/Soundboard.md",
     "02 Modules/Player Screen.md",
-    "02 Modules/Party Viewer.md",
-    "02 Modules/Map Viewer.md",
-    "02 Modules/Initiative Tracker.md",
-    "02 Modules/Image Viewer.md",
-    "02 Modules/Generators.md",
     "z_Resources/Templates",
     "z_Resources",
     "01 Enclave",
     "99 Archive",
     "09 References/Screenshots",
-    "09 References/Insspiration",
+    "09 References/Inspiration",
     "09 References/External Research",
     "09 References",
-    "04 Decisions",
-    "03 Techincal/Architecture"
+    "04 Decisions"
   ]
 }

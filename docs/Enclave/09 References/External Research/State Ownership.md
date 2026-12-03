@@ -95,3 +95,5 @@ The principles below were accepted as Enclave's current plan in [[ADR-001 State 
 - **Lifecycle contract:** How do modules declare background requirements and participate in closure and restoration?
 - **Retention policy:** Whether to retain inactive instances, including caching recently used layouts, remains deferred until implementation and measurements justify a policy.
 - Per-module state details and opening defaults remain deferred to module design. Saving mechanisms and synchronization are outside this proposal.
+
+

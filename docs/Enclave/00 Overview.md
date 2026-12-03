@@ -23,7 +23,7 @@ Enclave is a modular workspace for preparing and running tabletop RPG sessions. 
 - [x] Create Github repository
 - [ ] Begin architectural research and plan the initial Enclave implementation.
 	- [x] [[State Ownership]]
-	- [ ] [[Separation of Concerns]]
+	- [x] [[Separation of Concerns]]
 	- [ ] [[Window Definitions]]
 	- [ ] [[Persistence Behavior]]
 	- [ ] [[Vertical Slices]]
