@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Enclave.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        x:Class="Enclave.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Enclave"
+        Width="400"
+        Height="450">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+<Grid>
+    <Button  HorizontalAlignment="Right" VerticalAlignment="Top" >
+        <LucideIcon Kind="Plus" />
+        <Button.Flyout>
+            <MenuFlyout>
+                <MenuItem Header="Dice" Command = "{Binding NewModuleCommand}" CommandParameter="Dice" />
+                <MenuItem Header="Notes" Command = "{Binding NewModuleCommand}" CommandParameter="Notes" />
+                <MenuItem Header="Party" Command = "{Binding NewModuleCommand}" CommandParameter="Party" />
+                <MenuItem Header="PlayerScreen" Command = "{Binding NewModuleCommand}" CommandParameter="PlayerScreen" />
+                <MenuItem Header="Generator" Command = "{Binding NewModuleCommand}" CommandParameter="Generator" />
+                <MenuItem Header="ImageViewer" Command = "{Binding NewModuleCommand}" CommandParameter="ImageViewer" />
+            </MenuFlyout>
+        </Button.Flyout>
+    </Button>
+</Grid>
+
+</Window>
