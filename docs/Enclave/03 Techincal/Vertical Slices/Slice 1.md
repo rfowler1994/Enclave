@@ -122,3 +122,15 @@ These steps describe the intended order at a high level. Implementation details 
 10. Verify the acceptance criteria and record findings.
 ## Validation and Findings
 *Filled in after completing implementation while validating the acceptance criteria listed above*
+
+
+## Tech Debt
+**Future improvement: Automatic module discovery at startup**
+
+Enclave’s module picker and opening command now use `ModuleRegistry`, but built-in modules are still registered manually in `App.axaml.cs`.
+
+Investigate discovering available modules at startup and having them contribute their `ModuleDefinition` registrations automatically. Adding a module should then require no changes to the central registration list, `MainViewModel`, or picker XAML.
+
+This should eventually support third-party modules. Before implementing it, define how Enclave discovers modules, checks compatibility, creates instances, and resolves views from external assemblies—the current `ViewLocator` assumes views are in Enclave’s own assembly.
+
+Deferred until the first vertical slice provides more experience with module creation, closure, and state restoration.

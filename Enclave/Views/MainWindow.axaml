@@ -8,26 +8,34 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Enclave"
-        Width="400"
+        Width="900"
         Height="450">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
-
 <Grid>
-    <Button  HorizontalAlignment="Right" VerticalAlignment="Top" >
-        <LucideIcon Kind="Plus" />
+    <Canvas >
+        <ContentControl Width = "400" Height = "100" Canvas.Left ="0" Canvas.Top ="0" Content="{Binding OpenPanel}" />
+    </Canvas>
+
+    <Button  HorizontalAlignment="Right" VerticalAlignment="Top" Margin = "4" ToolTip.Tip = "New Module" AutomationProperties.Name = "New Module" Padding = "2" CornerRadius="6">
+        <LucideIcon Kind="Plus" Size = "14" />
         <Button.Flyout>
-            <MenuFlyout>
-                <MenuItem Header="Dice" Command = "{Binding NewModuleCommand}" CommandParameter="Dice" />
-                <MenuItem Header="Notes" Command = "{Binding NewModuleCommand}" CommandParameter="Notes" />
-                <MenuItem Header="Party" Command = "{Binding NewModuleCommand}" CommandParameter="Party" />
-                <MenuItem Header="PlayerScreen" Command = "{Binding NewModuleCommand}" CommandParameter="PlayerScreen" />
-                <MenuItem Header="Generator" Command = "{Binding NewModuleCommand}" CommandParameter="Generator" />
-                <MenuItem Header="ImageViewer" Command = "{Binding NewModuleCommand}" CommandParameter="ImageViewer" />
+            <MenuFlyout ItemsSource="{Binding AvailableModules}">
+                <MenuFlyout.ItemContainerTheme>
+                    <ControlTheme TargetType="MenuItem"
+                                BasedOn="{StaticResource {x:Type MenuItem}}"
+                                x:DataType="vm:ModuleMenuItemViewModel">
+
+                        <Setter Property="Header"
+                                Value="{Binding DisplayName}" />
+
+                        <Setter Property="Command"
+                                Value="{Binding OpenCommand}" />
+
+                        <Setter Property="CommandParameter"
+                                Value="{Binding ModuleId}" />
+
+                    </ControlTheme>
+                </MenuFlyout.ItemContainerTheme>
             </MenuFlyout>
         </Button.Flyout>
     </Button>
