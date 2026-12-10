@@ -5,6 +5,7 @@ using Enclave.ViewModels;
 using Enclave.Views;
 using Enclave.Modules;
 using Enclave.Modules.DiceRoller.ViewModels;
+using Enclave.Modules.Notes.ViewModels;
 
 namespace Enclave;
 
@@ -25,6 +26,11 @@ public partial class App : Application
                 id: "Dice",
                 displayName: "Dice Roller",
                 createViewModel: () => new DiceRollerViewModel()));
+
+            registry.Register(new ModuleDefinition(
+                id: "Notes",
+                displayName: "Notes",
+                createViewModel: () => new NotesViewModel()));
 
             desktop.MainWindow = new MainWindow
             {

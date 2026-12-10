@@ -12,9 +12,26 @@
         Height="450">
 
 <Grid>
-    <Canvas >
-        <ContentControl Width = "400" Height = "100" Canvas.Left ="0" Canvas.Top ="0" Content="{Binding OpenPanel}" />
-    </Canvas>
+    <ItemsControl ItemsSource="{Binding OpenPanels}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <Canvas />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemContainerTheme>
+            <ControlTheme TargetType="ContentPresenter"
+                          x:DataType="vm:WorkspacePanelViewModel">
+                <Setter Property="Width" Value="{Binding Width}" />
+                <Setter Property="Height" Value="{Binding Height}" />
+                <Setter Property="MinWidth" Value="{Binding MinimumWidth}" />
+                <Setter Property="MinHeight" Value="{Binding MinimumHeight}" />
+                <Setter Property="Canvas.Left" Value="{Binding X}" />
+                <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            </ControlTheme>
+        </ItemsControl.ItemContainerTheme>
+    </ItemsControl>
 
     <Button  HorizontalAlignment="Right" VerticalAlignment="Top" Margin = "4" ToolTip.Tip = "New Module" AutomationProperties.Name = "New Module" Padding = "2" CornerRadius="6">
         <LucideIcon Kind="Plus" Size = "14" />

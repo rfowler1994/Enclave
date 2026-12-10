@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Enclave.Modules;
 
@@ -15,8 +15,7 @@ public partial class MainViewModel : ViewModelBase
 
     public IReadOnlyList<ModuleMenuItemViewModel> AvailableModules { get; }
 
-    [ObservableProperty]
-    public partial WorkspacePanelViewModel? OpenPanel { get; set; }
+    public ObservableCollection<WorkspacePanelViewModel> OpenPanels { get; } = new();
 
     public MainViewModel(ModuleRegistry registry)
     {
@@ -46,9 +45,10 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        if (OpenPanel?.ModuleId == moduleId)
+        foreach (var openPanel in OpenPanels)
         {
-            return;
+            if (openPanel.ModuleId == moduleId)
+                return;
         }
 
         if (!_moduleInstances.TryGetValue(moduleId, out var moduleContent))
@@ -57,20 +57,23 @@ public partial class MainViewModel : ViewModelBase
             _moduleInstances.Add(moduleId, moduleContent);
         }
 
-        OpenPanel = new WorkspacePanelViewModel(
-        moduleId: definition.Id,
-        title: definition.DisplayName,
-        moduleContent: moduleContent,
-        closeCommand: ClosePanelCommand);
+        var offset = 24 + OpenPanels.Count * 48;
+
+        OpenPanels.Add(new WorkspacePanelViewModel(
+            moduleId: definition.Id,
+            title: definition.DisplayName,
+            moduleContent: moduleContent,
+            closeCommand: ClosePanelCommand)
+        {
+            X = offset,
+            Y = offset,
+        });
     }
 
     [RelayCommand]
     private void ClosePanel(WorkspacePanelViewModel panel)
     {
-        if (ReferenceEquals(OpenPanel, panel))
-        {
-            OpenPanel = null;
-        }
+        OpenPanels.Remove(panel);
     }
 }
 
