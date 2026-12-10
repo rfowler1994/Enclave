@@ -3,17 +3,82 @@
              xmlns:vm="using:Enclave.Modules.DiceRoller.ViewModels"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Svg.Controls.Skia.Avalonia"
              mc:Ignorable="d"
-             d:DesignWidth="400"
+             d:DesignWidth="444"
              d:DesignHeight="100"
              x:Class="Enclave.Modules.DiceRoller.Views.DiceRollerView"
              x:DataType="vm:DiceRollerViewModel">
 
-<StackPanel>
-    <Button HorizontalAlignment="Center"
-          VerticalAlignment="Center">
-    Rolling a Dice
-  </Button>
-</StackPanel>
+<Grid x:Name="DiceArea"
+      Margin="8"
+      SizeChanged="DiceArea_SizeChanged">
+
+    <Grid.Styles>
+        <Style Selector="Button">
+            <Setter Property="Width" Value="60" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Grid.Styles>
+
+    <WrapPanel x:Name="FullDice"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               ItemSpacing="2"
+               LineSpacing="2">
+      <Button ToolTip.Tip="Roll d4" AutomationProperties.Name="Roll four-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d4.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D4DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d6" AutomationProperties.Name="Roll six-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d6.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D6DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d8" AutomationProperties.Name="Roll eight-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d8.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D8DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d10" AutomationProperties.Name="Roll ten-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d10.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D10DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d12" AutomationProperties.Name="Roll twelve-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d12.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D12DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d20" AutomationProperties.Name="Roll twenty-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d20.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D20DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+      <Button ToolTip.Tip="Roll d100" AutomationProperties.Name="Roll hundred-sided die" Width="40" Height = "40">
+        <Grid>
+          <svg:Svg Path="/Assets/Icons/Dice/d100.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+          <TextBlock Text="{Binding D100DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+      </Button>
+    </WrapPanel>
+
+    <Button x:Name="CompactDie" ToolTip.Tip="Roll d20" AutomationProperties.Name="Roll twenty-sided die" Width="32" Height = "32" HorizontalAlignment="Center">
+        <svg:Svg Path="/Assets/Icons/Dice/d20.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+      </Button>
+
+</Grid>
 
 </UserControl>
