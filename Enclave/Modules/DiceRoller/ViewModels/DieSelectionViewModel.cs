@@ -21,6 +21,6 @@ public partial class DieSelectionViewModel : ViewModelBase
     public DieSelectionViewModel(int sides, string sideName)
     {
         Sides = sides;
-        AutomationName = $"Roll {sideName}-sided die";
+        AutomationName = $"Add {sideName}-sided die";
     }
 }
