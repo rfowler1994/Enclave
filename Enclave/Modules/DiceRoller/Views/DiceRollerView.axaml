@@ -5,80 +5,170 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Svg.Controls.Skia.Avalonia"
              mc:Ignorable="d"
-             d:DesignWidth="444"
-             d:DesignHeight="100"
+             d:DesignWidth="600"
+             d:DesignHeight="200"
              x:Class="Enclave.Modules.DiceRoller.Views.DiceRollerView"
              x:DataType="vm:DiceRollerViewModel">
-
-<Grid x:Name="DiceArea"
-      Margin="8"
-      SizeChanged="DiceArea_SizeChanged">
-
+<Design.DataContext>
+    <vm:DiceRollerViewModel />
+</Design.DataContext>
+<Viewbox>
+  <Grid x:Name="DiceArea" Margin="4" HorizontalAlignment="Center" Width="360">
     <Grid.Styles>
-        <Style Selector="Button">
-            <Setter Property="Width" Value="60" />
-            <Setter Property="Height" Value="32" />
-            <Setter Property="MinWidth" Value="0" />
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Margin" Value="0" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
+      <Style Selector="Button">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Margin" Value="0 2" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style Selector="Button.clear-selection">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Opacity" Value="0.65" />
+      </Style>
+      <Style Selector="Button.clear-selection:pointerover">
+          <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="Button.clear-selection:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+          <Setter Property="Background" Value="#18808080" />
+      </Style>
+      <Style Selector="Button.clear-selection:pointerover LucideIcon">
+          <Setter Property="Foreground" Value="IndianRed" />
+      </Style>
     </Grid.Styles>
 
-    <WrapPanel x:Name="FullDice"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center"
-               ItemSpacing="2"
-               LineSpacing="2">
-      <Button ToolTip.Tip="Roll d4" AutomationProperties.Name="Roll four-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d4.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D4DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d6" AutomationProperties.Name="Roll six-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d6.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D6DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d8" AutomationProperties.Name="Roll eight-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d8.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D8DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d10" AutomationProperties.Name="Roll ten-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d10.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D10DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d12" AutomationProperties.Name="Roll twelve-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d12.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D12DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d20" AutomationProperties.Name="Roll twenty-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d20.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D20DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-      <Button ToolTip.Tip="Roll d100" AutomationProperties.Name="Roll hundred-sided die" Width="40" Height = "40">
-        <Grid>
-          <svg:Svg Path="/Assets/Icons/Dice/d100.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
-          <TextBlock Text="{Binding D100DisplayValue}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-        </Grid>
-      </Button>
-    </WrapPanel>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
 
-    <Button x:Name="CompactDie" ToolTip.Tip="Roll d20" AutomationProperties.Name="Roll twenty-sided die" Width="32" Height = "32" HorizontalAlignment="Center">
-        <svg:Svg Path="/Assets/Icons/Dice/d20.svg" Width="24" Height="24" Stretch="Uniform" CurrentColor="{DynamicResource IconStrokeColor}" />
+    <!-- One template keeps all seven standard dice buttons consistent. -->
+    <ItemsControl x:Name="DiceChoices" Grid.Row="0" Grid.Column="0"
+                  ItemsSource="{Binding Dice}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:DieSelectionViewModel">
+          <Button ToolTip.Tip="{Binding ToolTip}"
+                  AutomationProperties.Name="{Binding AutomationName}"
+                  Width="46" Height="46" Padding="0"
+                  Classes="die-choice"
+                  Command="{Binding $parent[UserControl].((vm:DiceRollerViewModel)DataContext).AddDieCommand}"
+                  CommandParameter="{Binding}"
+                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <Grid>
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <svg:Svg Path="{Binding IconPath}" Width="32" Height="32" Stretch="Uniform"
+                         CurrentColor="{DynamicResource IconStrokeColor}" />
+                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" FontSize="8" />
+              </StackPanel>
+              <Border HorizontalAlignment="Right" VerticalAlignment="Top"
+                      CornerRadius="8" Padding="2,0" Margin="2"
+                      IsHitTestVisible="False" Background="MediumBlue"
+                      IsVisible="{Binding IsSelected}">
+                <TextBlock Text="{Binding Count}" FontSize="8" HorizontalAlignment="Center"
+                           Foreground="White" TextAlignment="Center" />
+              </Border>
+            </Grid>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Grid Grid.Column="1" >
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Button Grid.Row="0" ToolTip.Tip="Show History" AutomationProperties.Name="Show roll history" Margin="1" MinWidth="0" MinHeight="0" CornerRadius="10">
+        <LucideIcon Kind="RotateCcwClock" Size = "10" />
       </Button>
+      <Button Grid.Row="1" ToolTip.Tip="Custom Rolls" AutomationProperties.Name="Show custom rolls" Margin="1" MinWidth="0" MinHeight="0" CornerRadius="10">
+        <LucideIcon Kind="Bookmark" Size = "10" />
+      </Button>
+    </Grid>
 
-</Grid>
+    <!-- The bottom bar displaying the selection and options -->
+    <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Opacity="{Binding BottomBarOpacity}" IsHitTestVisible="{Binding HasSelection}" IsEnabled="{Binding HasSelection}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="64" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
 
+      <!-- Reserve the result column before the first roll to keep the layout steady. -->
+      <Border Grid.Column="2" x:Name="LastRollPill"
+              Background="{DynamicResource PanelHeaderBackgroundBrush}"
+              BorderBrush="{DynamicResource PanelBorderBrush}"
+              BorderThickness="1" CornerRadius="12" Padding="6,1" Margin="6,0"
+              VerticalAlignment="Center"
+              IsVisible="{Binding HasRollResult}"
+              ToolTip.Tip="{Binding LastRollToolTip}">
+        <TextBlock Text="{Binding LastRollTotal}" FontSize="14" FontWeight="Bold"
+                   TextAlignment="Center" VerticalAlignment="Center"
+                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+      </Border>
+
+      <Grid Grid.Column="0"
+            Grid.ColumnSpan="2"
+            ColumnDefinitions="*,Auto"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center">
+
+          <TextBlock Grid.Column="0"
+                    Text="{Binding SelectedFormula}"
+                    ToolTip.Tip="{Binding SelectedFormula}"
+                    TextWrapping="NoWrap"
+                    TextTrimming="CharacterEllipsis"
+                    VerticalAlignment="Center"
+                    Margin="2,0"
+                    FontSize="10" />
+
+          <Button Grid.Column="1"
+                  Classes="clear-selection"
+                  Command="{Binding ClearSelectionCommand}"
+                  ToolTip.Tip="Clear selection"
+                  AutomationProperties.Name="Clear selection">
+              <LucideIcon Kind="X" Size="10" />
+          </Button>
+      </Grid>
+
+
+      <Grid Grid.Column = "3" Height="28"  VerticalAlignment="Center">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        
+        <Button Grid.Column = "0" ToolTip.Tip="Roll" AutomationProperties.Name="Roll" Command="{Binding RollCommand}" Margin="0" VerticalAlignment="Stretch">
+          <LucideIcon Kind="Dices" Size = "10" />
+        </Button>
+        <Grid Grid.Column = "1" >
+          <Grid.RowDefinitions>
+            <RowDefinition Height = "*" />
+            <RowDefinition Height = "*" />
+          </Grid.RowDefinitions>
+          <Button Grid.Row = "0" ToolTip.Tip="Roll with Advantage" AutomationProperties.Name="Roll with advantage" 
+            Padding="2,0" Margin="0" VerticalAlignment="Stretch" Background="DarkGreen" Command="{Binding AdvantageCommand}">
+            <LucideIcon Kind="ChevronsUp" Size = "8" />
+          </Button>
+          <Button Grid.Row = "1"  ToolTip.Tip="Roll with Disadvantage" AutomationProperties.Name="Roll with disadvantage" 
+            Padding="2,0" Margin="0" VerticalAlignment="Stretch" Background="DarkRed" Command="{Binding DisadvantageCommand}">
+            <LucideIcon Kind="ChevronsDown" Size = "8" />
+          </Button>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Grid>
+</Viewbox>
 </UserControl>

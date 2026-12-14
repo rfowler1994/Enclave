@@ -1,5 +1,9 @@
-using System;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using Enclave.Modules.DiceRoller.ViewModels;
 
 namespace Enclave.Modules.DiceRoller.Views;
 
@@ -9,71 +13,36 @@ public partial class DiceRollerView : UserControl
     {
         InitializeComponent();
 
-        Loaded += (_, _) => UpdateDiceLayout();
+        // Generated buttons may not exist yet, so handle their presses at the host.
+        DiceChoices.AddHandler(
+            InputElement.PointerPressedEvent,
+            DieButton_PointerPressed,
+            RoutingStrategies.Tunnel);
     }
 
-    private void DiceArea_SizeChanged(
-        object? sender,
-        SizeChangedEventArgs e)
+    private void DieButton_PointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        UpdateDiceLayout();
-    }
-
-    private void UpdateDiceLayout()
-    {
-        var availableWidth = DiceArea.Bounds.Width;
-        var availableHeight = DiceArea.Bounds.Height;
-        var buttonCount = FullDice.Children.Count;
-
-        if (buttonCount == 0)
-            return;
-
-        // All buttons share the dimensions supplied by the local style.
-        var firstButton = FullDice.Children[0];
-        var buttonWidth = firstButton.Width;
-        var buttonHeight = firstButton.Height;
-
-        // Styles or layout may not be ready during early initialization.
-        if (!double.IsFinite(buttonWidth) ||
-            !double.IsFinite(buttonHeight) ||
-            buttonWidth <= 0 ||
-            buttonHeight <= 0)
+        if (!e.GetCurrentPoint(this).Properties.IsRightButtonPressed ||
+            e.Source is not Control source)
         {
             return;
         }
 
-        FullDice.ItemWidth = buttonWidth;
-        FullDice.ItemHeight = buttonHeight;
+        var button = source as Button ?? source.GetVisualAncestors().OfType<Button>().FirstOrDefault();
 
-        var horizontalGap = FullDice.ItemSpacing;
-        var verticalGap = FullDice.LineSpacing;
-
-        var columns = (int)Math.Floor(
-            (availableWidth + horizontalGap) /
-            (buttonWidth + horizontalGap));
-
-        columns = Math.Clamp(columns, 0, buttonCount);
-
-        var showAllDice = false;
-
-        if (columns > 0)
+        if (button is null ||
+            !button.Classes.Contains("die-choice") ||
+            button.CommandParameter is not DieSelectionViewModel die ||
+            DataContext is not DiceRollerViewModel viewModel)
         {
-            var rows = (buttonCount + columns - 1) / columns;
-
-            var requiredHeight =
-                rows * buttonHeight +
-                (rows - 1) * verticalGap;
-
-            // Give the centered WrapPanel exactly enough width
-            // for the calculated number of columns.
-            FullDice.Width =
-                columns * buttonWidth +
-                (columns - 1) * horizontalGap;
-
-            showAllDice = requiredHeight <= availableHeight;
+            return;
         }
 
-        FullDice.IsVisible = showAllDice;
-        CompactDie.IsVisible = !showAllDice;
+        e.Handled = true;
+
+        if (viewModel.RemoveDieCommand.CanExecute(die))
+        {
+            viewModel.RemoveDieCommand.Execute(die);
+        }
     }
 }
