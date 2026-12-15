@@ -5,6 +5,8 @@ using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Enclave.ViewModels;
+using Enclave.Modules.DiceRoller.Models;
+using Enclave.Modules.DiceRoller.Services;
 
 namespace Enclave.Modules.DiceRoller.ViewModels;
 
@@ -23,11 +25,14 @@ public partial class DiceRollerViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasRollResult))]
     [NotifyPropertyChangedFor(nameof(LastRollToolTip))]
+    [NotifyPropertyChangedFor(nameof(BottomBarOpacity))]
     private long? _lastRollTotal;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LastRollToolTip))]
     private string _lastRollFormula = string.Empty;
+
+    private readonly RollingService _rollingService = new();
 
     // Public state and derived values
     // These are the seven fixed choices in the standard dice toolbar.
@@ -51,7 +56,8 @@ public partial class DiceRollerViewModel : ViewModelBase
             .Where(die => die.Count > 0)
             .Select(die => $"{die.Count}d{die.Sides}"));
 
-    public double BottomBarOpacity => HasSelection ? 1 : 0;
+    public double TopBarOpacity => HasSelection ? 1 : 0;
+    public double BottomBarOpacity => HasRollResult ? 1 : 0;
 
     public int? Modifier
     {
@@ -120,8 +126,6 @@ public partial class DiceRollerViewModel : ViewModelBase
         {
             die.Count = 0;
         }
-        LastRollTotal = null;
-        LastRollFormula = string.Empty;
         ModifierText = "0";
     }
 
@@ -129,50 +133,32 @@ public partial class DiceRollerViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanRoll))]
     private void Roll()
     {
-        if (!CanRoll)
-        {
-            return;
-        }      
-        LastRollFormula = FormulaForRoll;
-        LastRollTotal = RollSelectionTotal() + Modifier;
+        ExecuteRoll(RollMode.Normal);
     }
 
     [RelayCommand(CanExecute = nameof(CanRoll))]
     private void Advantage()
     {
-        if (!CanRoll)
-        {
-            return;
-        }
-
-        LastRollFormula = FormulaForRoll;
-        LastRollTotal = Math.Max(RollSelectionTotal(), RollSelectionTotal()) + Modifier;
+        ExecuteRoll(RollMode.Advantage);
     }
 
     [RelayCommand(CanExecute = nameof(CanRoll))]
     private void Disadvantage()
     {
+        ExecuteRoll(RollMode.Disadvantage);
+    }
+
+    private void ExecuteRoll(RollMode mode)
+    {
         if (!CanRoll)
         {
             return;
         }
 
-        LastRollFormula = FormulaForRoll;
-        LastRollTotal = Math.Min(RollSelectionTotal(), RollSelectionTotal()) + Modifier;
-    }
+        var entry = _rollingService.Roll(FormulaForRoll, mode);
 
-    // Implementation helpers
-    private long RollSelectionTotal()
-    {
-        long total = 0;
-        foreach (var die in Dice)
-        {
-            for (int i = 0; i < die.Count; i++)
-            {
-                total += Random.Shared.Next(1, die.Sides + 1);
-            }
-        }
-        return total;
+        LastRollFormula = entry.Formula;
+        LastRollTotal = entry.FinalTotal;
     }
 
     private void OnDiePropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -180,7 +166,7 @@ public partial class DiceRollerViewModel : ViewModelBase
         if (e.PropertyName == nameof(DieSelectionViewModel.Count))
         {
             OnPropertyChanged(nameof(HasSelection));
-            OnPropertyChanged(nameof(BottomBarOpacity));
+            OnPropertyChanged(nameof(TopBarOpacity));
             OnPropertyChanged(nameof(SelectedFormula));
 
             RollCommand.NotifyCanExecuteChanged();

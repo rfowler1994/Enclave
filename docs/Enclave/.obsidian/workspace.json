@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03 Techincal/Vertical Slices/Slice 1.md",
+                "file": "02 Modules/Dice Roller.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Slice 1"
+              "title": "Dice Roller"
             }
           }
         ],
@@ -203,10 +203,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "54f72cbd1f03502a",
+  "active": "bf1a8684b1f3508b",
   "lastOpenFiles": [
-    "04 Decisions/ADR-005 Vertical Slices and Evolutionary Development.md",
     "03 Techincal/Vertical Slices/Slice 1.md",
+    "04 Decisions/ADR-005 Vertical Slices and Evolutionary Development.md",
     "03 Techincal/Vertical Slices",
     "04 Decisions/ADR-004 Persistence Behavior and Recovery.md",
     "04 Decisions/ADR-003 Window Hosting and Workspace Panels.md",

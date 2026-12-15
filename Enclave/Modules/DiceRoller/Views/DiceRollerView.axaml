@@ -1,25 +1,36 @@
 <UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Enclave.Modules.DiceRoller.ViewModels"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="using:Enclave.Modules.DiceRoller.ViewModels"
     xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Svg.Controls.Skia.Avalonia"
-    x:Class="Enclave.Modules.DiceRoller.Views.DiceRollerView"
-    x:DataType="vm:DiceRollerViewModel"
     mc:Ignorable="d"
     d:DesignWidth="600"
-    d:DesignHeight="200">
+    d:DesignHeight="200"
+    x:Class="Enclave.Modules.DiceRoller.Views.DiceRollerView"
+    x:DataType="vm:DiceRollerViewModel">
     <Design.DataContext>
         <vm:DiceRollerViewModel />
     </Design.DataContext>
 
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="AdvantageBackgroundBrush" Color="#006400" />
+        <SolidColorBrush x:Key="AdvantageHoverBackgroundBrush" Color="#087D16" />
+        <SolidColorBrush x:Key="AdvantagePressedBackgroundBrush" Color="#004B00" />
+        <SolidColorBrush x:Key="DisadvantageBackgroundBrush" Color="#8B0000" />
+        <SolidColorBrush x:Key="DisadvantageHoverBackgroundBrush" Color="#AD1515" />
+        <SolidColorBrush x:Key="DisadvantagePressedBackgroundBrush" Color="#660000" />
+        <SolidColorBrush x:Key="RollVariantForegroundBrush" Color="White" />
+    </UserControl.Resources>
+
+    <!-- Scalable Viewbox to contain the Current Selection, Roll Builder, and Latest Result -->
     <Viewbox>
         <Grid
             x:Name="DiceArea"
-            Width="360"
             Margin="4"
-            HorizontalAlignment="Center">
+            HorizontalAlignment="Center"
+            Width="344">
             <Grid.Styles>
                 <Style Selector="Button">
                     <Setter Property="MinWidth" Value="0" />
@@ -27,6 +38,34 @@
                     <Setter Property="Margin" Value="0 2" />
                     <Setter Property="HorizontalContentAlignment" Value="Center" />
                     <Setter Property="VerticalContentAlignment" Value="Center" />
+                </Style>
+
+                <Style Selector="Button.die-choice">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderBrush" Value="Transparent" />
+                </Style>
+
+                <Style Selector="Button.die-choice:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource PanelHeaderBackgroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.custom-rolls">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderBrush" Value="Transparent" />
+                </Style>
+
+                <Style Selector="Button.custom-rolls:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource PanelHeaderBackgroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.custom-rolls LucideIcon">
+                    <Setter Property="Foreground" Value="{DynamicResource MutedForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.custom-rolls:pointerover LucideIcon">
+                    <Setter Property="Foreground">
+                        <SolidColorBrush Color="{DynamicResource IconStrokeColor}" />
+                    </Setter>
                 </Style>
 
                 <Style Selector="Button.clear-selection">
@@ -43,17 +82,93 @@
 
                 <Style
                     Selector="Button.clear-selection:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                    <Setter Property="Background" Value="#18808080" />
+                    <Setter Property="Background" Value="{DynamicResource PanelHeaderBackgroundBrush}" />
                 </Style>
 
                 <Style Selector="Button.clear-selection:pointerover LucideIcon">
-                    <Setter Property="Foreground" Value="IndianRed" />
+                    <Setter Property="Foreground" Value="{DynamicResource DestructiveBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-advantage">
+                    <Setter Property="Background" Value="{DynamicResource AdvantageBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-advantage:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource AdvantageHoverBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-advantage:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource AdvantagePressedBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-disadvantage">
+                    <Setter Property="Background" Value="{DynamicResource DisadvantageBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-disadvantage:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource DisadvantageHoverBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.roll-disadvantage:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource DisadvantagePressedBackgroundBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource RollVariantForegroundBrush}" />
+                </Style>
+
+                <Style Selector="TextBox.roll-modifier">
+                    <Setter Property="CornerRadius" Value="2" />
+                    <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+                </Style>
+
+                <Style Selector="TextBox.roll-modifier /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                </Style>
+
+                <Style Selector="TextBox.roll-modifier:pointerover /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource MutedForegroundBrush}" />
+                </Style>
+
+                <Style Selector="TextBox.roll-modifier:focus-within /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                </Style>
+
+                <Style Selector="TextBox.roll-modifier:error /template/ Border#PART_BorderElement">
+                    <Setter Property="BorderBrush" Value="{DynamicResource DestructiveBrush}" />
+                </Style>
+
+                <Style Selector="Button.history-toggle">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0" />
+                    <Setter Property="Height" Value="16" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="Foreground" Value="{DynamicResource MutedForegroundBrush}" />
+                </Style>
+
+                <Style Selector="Button.history-toggle.has-result">
+                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                </Style>
+
+                <Style Selector="Button.history-toggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource PanelHeaderBackgroundBrush}" />
                 </Style>
             </Grid.Styles>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Grid.ColumnDefinitions>
@@ -61,10 +176,122 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
+            <!-- Current selection and roll actions -->
+            <Grid
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Margin="24,0"
+                ColumnDefinitions="*,Auto"
+                Opacity="{Binding TopBarOpacity}"
+                IsHitTestVisible="{Binding HasSelection}"
+                IsEnabled="{Binding HasSelection}">
+                <Grid
+                    Grid.Column="0"
+                    Margin="2,0,6,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    ColumnDefinitions="*,Auto,Auto">
+                    <!-- Only the formula scales -->
+                    <Viewbox
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Stretch="Uniform"
+                        StretchDirection="DownOnly">
+                        <TextBlock
+                            Text="{Binding SelectedFormula}"
+                            FontSize="10"
+                            TextWrapping="NoWrap" />
+                    </Viewbox>
+
+                    <!-- Modifier stays at its normal size -->
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="2,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="2">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Text="+"
+                            FontSize="10" />
+                        <TextBox
+                            Classes="roll-modifier"
+                            MinWidth="16"
+                            MaxWidth="48"
+                            MinHeight="0"
+                            Padding="1"
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            TextAlignment="Center"
+                            Text="{Binding ModifierText, Mode=TwoWay}"
+                            FontSize="10"
+                            DataValidationErrors.Errors="{Binding ModifierErrors}"
+                            ToolTip.Tip="Modifier"
+                            AutomationProperties.Name="Flat modifier to the roll" />
+                    </StackPanel>
+
+                    <!-- Clear stays attached without scaling -->
+                    <Button
+                        Grid.Column="2"
+                        Classes="clear-selection"
+                        VerticalAlignment="Center"
+                        Command="{Binding ClearSelectionCommand}"
+                        ToolTip.Tip="Clear selection"
+                        AutomationProperties.Name="Clear selection">
+                        <LucideIcon Kind="X" Size="10" />
+                    </Button>
+                </Grid>
+
+                <!-- Normal roll alongside stacked advantage/disadvantage -->
+                <Grid
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    ColumnDefinitions="Auto,*,Auto">
+                    <Button
+                        CornerRadius="0"
+                        Grid.Column="1"
+                        Margin="0"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding RollCommand}"
+                        ToolTip.Tip="Roll"
+                        AutomationProperties.Name="Roll">
+                        <LucideIcon Kind="Dices" Size="10" />
+                    </Button>
+
+                    <Button
+                        Grid.Column="2"
+                        Margin="0"
+                        Classes="roll-advantage"
+                        Padding="2,0"
+                        VerticalAlignment="Stretch"
+                        CornerRadius="0,4,4,0"
+                        Command="{Binding AdvantageCommand}"
+                        ToolTip.Tip="Roll with Advantage"
+                        AutomationProperties.Name="Roll with advantage">
+                        <LucideIcon Kind="ChevronsUp" Size="8" />
+                    </Button>
+
+                    <Button
+                        Grid.Column="0"
+                        Classes="roll-disadvantage"
+                        Margin="0"
+                        Padding="2,0"
+                        VerticalAlignment="Stretch"
+                        CornerRadius="4,0,0,4"
+                        Command="{Binding DisadvantageCommand}"
+                        ToolTip.Tip="Roll with Disadvantage"
+                        AutomationProperties.Name="Roll with disadvantage">
+                        <LucideIcon Kind="ChevronsDown" Size="8" />
+                    </Button>
+                </Grid>
+            </Grid>
+
             <!-- One template keeps all seven standard dice buttons consistent. -->
             <ItemsControl
                 x:Name="DiceChoices"
-                Grid.Row="0"
+                Grid.Row="1"
                 Grid.Column="0"
                 ItemsSource="{Binding Dice}">
                 <ItemsControl.ItemsPanel>
@@ -76,45 +303,46 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:DieSelectionViewModel">
                         <Button
-                            Classes="die-choice"
+                            ToolTip.Tip="{Binding ToolTip}"
+                            AutomationProperties.Name="{Binding AutomationName}"
                             Width="46"
                             Height="46"
                             Padding="0"
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
+                            Classes="die-choice"
                             Command="{Binding $parent[UserControl].((vm:DiceRollerViewModel)DataContext).AddDieCommand}"
                             CommandParameter="{Binding}"
-                            ToolTip.Tip="{Binding ToolTip}"
-                            AutomationProperties.Name="{Binding AutomationName}">
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch">
                             <Grid>
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <svg:Svg
+                                        Path="{Binding IconPath}"
                                         Width="32"
                                         Height="32"
                                         Stretch="Uniform"
-                                        Path="{Binding IconPath}"
                                         CurrentColor="{DynamicResource IconStrokeColor}" />
                                     <TextBlock
-                                        HorizontalAlignment="Center"
                                         Text="{Binding Label}"
-                                        FontSize="8" />
+                                        HorizontalAlignment="Center"
+                                        FontSize="8"
+                                        Foreground="{DynamicResource MutedForegroundBrush}" />
                                 </StackPanel>
 
                                 <Border
-                                    Margin="2"
-                                    Padding="2,0"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Top"
-                                    Background="MediumBlue"
                                     CornerRadius="8"
-                                    IsVisible="{Binding IsSelected}"
-                                    IsHitTestVisible="False">
+                                    Padding="2,0"
+                                    Margin="2"
+                                    IsHitTestVisible="False"
+                                    Background="{DynamicResource PrimaryBrush}"
+                                    IsVisible="{Binding IsSelected}">
                                     <TextBlock
-                                        HorizontalAlignment="Center"
                                         Text="{Binding Count}"
-                                        TextAlignment="Center"
                                         FontSize="8"
-                                        Foreground="White" />
+                                        HorizontalAlignment="Center"
+                                        Foreground="{DynamicResource PrimaryForegroundBrush}"
+                                        TextAlignment="Center" />
                                 </Border>
                             </Grid>
                         </Button>
@@ -122,173 +350,97 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <Grid Grid.Column="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <!-- Custom Rolls Toggle. -->
+            <Button
+                Grid.Column="1" 
+                Grid.Row="1"
+                Classes="custom-rolls"
+                ToolTip.Tip="Custom Rolls"
+                AutomationProperties.Name="Show custom rolls"
+                Margin="0"
+                Width="20"
+                Height="20"
+                Padding="0"
+                CornerRadius="10">
+                <LucideIcon Kind="Bookmark" Size="10" />
+            </Button>
 
+            <!-- Reserve the result and footer space, even before the first roll. -->
+            <Grid
+                Grid.Row="2"
+                Grid.ColumnSpan="2"
+                Margin="24,0"
+                RowDefinitions="Auto,16">
+                <Grid
+                    Grid.Row="0"
+                    MinHeight="28"
+                    VerticalAlignment="Center"
+                    ColumnDefinitions="*,Auto,50"
+                    Opacity="{Binding BottomBarOpacity}"
+                    IsHitTestVisible="{Binding HasRollResult}"
+                    IsEnabled="{Binding HasRollResult}">
+                    <Viewbox
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Stretch="Uniform"
+                        StretchDirection="DownOnly">
+                        <TextBlock
+                            Text="{Binding LastRollFormula}"
+                            Foreground="{DynamicResource MutedForegroundBrush}"
+                            FontSize="10" />
+                    </Viewbox>
+                    <Grid
+                        Grid.Column="1"
+                        VerticalAlignment="Stretch"
+                        RowDefinitions="*,Auto,*"
+                        Margin="6,0">
+                        <Border Grid.Row="0" Width="1" HorizontalAlignment="Center" Background="{DynamicResource PanelBorderBrush}" />
+                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="=" FontSize="10" Foreground="{DynamicResource PanelBorderBrush}" />
+                        <Border Grid.Row="2" Width="1" HorizontalAlignment="Center" Background="{DynamicResource PanelBorderBrush}" />
+                    </Grid>
+                    <Viewbox
+                        Grid.Column="2"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Stretch="Uniform"
+                        StretchDirection="DownOnly">
+                        <TextBlock
+                            Text="{Binding LastRollTotal}"
+                            FontSize="20" />
+                    </Viewbox>
+                </Grid>
+
+                <!-- Only the chevron moves when a result becomes available. -->
                 <Button
                     Grid.Row="0"
-                    MinWidth="0"
-                    MinHeight="0"
-                    Margin="1"
-                    CornerRadius="10"
-                    ToolTip.Tip="Show History"
-                    AutomationProperties.Name="Show roll history">
-                    <LucideIcon Size="10" Kind="RotateCcwClock" />
-                </Button>
-
-                <Button
-                    Grid.Row="1"
-                    MinWidth="0"
-                    MinHeight="0"
-                    Margin="1"
-                    CornerRadius="10"
-                    ToolTip.Tip="Custom Rolls"
-                    AutomationProperties.Name="Show custom rolls">
-                    <LucideIcon Size="10" Kind="Bookmark" />
-                </Button>
-            </Grid>
-
-            <!-- The bottom bar displaying the selection and options -->
-            <Grid
-                Grid.Row="1"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                IsEnabled="{Binding HasSelection}"
-                IsHitTestVisible="{Binding HasSelection}"
-                Opacity="{Binding BottomBarOpacity}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="88" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <!-- Reserve the result column before the first roll to keep the layout steady. -->
-                <Border
-                    x:Name="LastRollPill"
-                    Grid.Column="2"
-                    Margin="6,0"
-                    Padding="6,1"
-                    VerticalAlignment="Center"
-                    Background="{DynamicResource PanelHeaderBackgroundBrush}"
-                    BorderBrush="{DynamicResource PanelBorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="12"
-                    IsVisible="{Binding HasRollResult}"
-                    ToolTip.Tip="{Binding LastRollToolTip}">
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Text="{Binding LastRollTotal}"
-                        TextAlignment="Center"
-                        TextWrapping="NoWrap"
-                        TextTrimming="CharacterEllipsis"
-                        FontSize="14"
-                        FontWeight="Bold" />
-                </Border>
-
-                <Grid
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    ColumnDefinitions="*,Auto,Auto"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center">
-                    <TextBlock
-                        Grid.Column="0"
-                        Margin="2,0"
-                        VerticalAlignment="Center"
-                        Text="{Binding SelectedFormula}"
-                        TextWrapping="NoWrap"
-                        TextTrimming="CharacterEllipsis"
-                        FontSize="10"
-                        ToolTip.Tip="{Binding SelectedFormula}" />
-
-                    <StackPanel
-                        Grid.Column="1"
-                        Orientation="Horizontal"
-                        Spacing="2"
-                        VerticalAlignment="Center">
-                        <TextBlock
+                    Grid.RowSpan="2"
+                    Classes="history-toggle"
+                    Classes.has-result="{Binding HasRollResult}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    ToolTip.Tip="Expand history"
+                    AutomationProperties.Name="Expand roll history">
+                    <Grid ColumnDefinitions="*,Auto,*">
+                        <Border
+                            Grid.Column="0"
+                            Height="1"
                             VerticalAlignment="Center"
-                            Text="+"
-                            FontSize="10" />
-                        <TextBox
-                            MinWidth="0"
-                            MaxWidth="48"
-                            MinHeight="0"
-                            Padding="1"
-                            HorizontalAlignment="Center"
+                            Background="{DynamicResource PanelBorderBrush}" />
+                        <LucideIcon
+                            Grid.Column="1"
+                            Kind="ChevronDown"
+                            Size="10"
+                            Margin="6,0" />
+                        <Border
+                            Grid.Column="2"
+                            Height="1"
                             VerticalAlignment="Center"
-                            Text="{Binding ModifierText, Mode=TwoWay}"
-                            FontSize="10"
-                            DataValidationErrors.Errors="{Binding ModifierErrors}"
-                            ToolTip.Tip="Modifier"
-                            AutomationProperties.Name="Flat modifier to the roll" />
-                    </StackPanel>
-
-                    <Button
-                        Classes="clear-selection"
-                        Grid.Column="2"
-                        Command="{Binding ClearSelectionCommand}"
-                        ToolTip.Tip="Clear selection"
-                        AutomationProperties.Name="Clear selection">
-                        <LucideIcon Size="10" Kind="X" />
-                    </Button>
-                </Grid>
-
-                <Grid
-                    Grid.Column="3"
-                    Height="28"
-                    VerticalAlignment="Center">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <Button
-                        Grid.Column="0"
-                        Margin="0"
-                        VerticalAlignment="Stretch"
-                        Command="{Binding RollCommand}"
-                        ToolTip.Tip="Roll"
-                        AutomationProperties.Name="Roll">
-                        <LucideIcon Size="10" Kind="Dices" />
-                    </Button>
-
-                    <Grid Grid.Column="1">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <Button
-                            Grid.Row="0"
-                            Margin="0"
-                            Padding="2,0"
-                            VerticalAlignment="Stretch"
-                            Background="DarkGreen"
-                            Command="{Binding AdvantageCommand}"
-                            ToolTip.Tip="Roll with Advantage"
-                            AutomationProperties.Name="Roll with advantage">
-                            <LucideIcon Size="8" Kind="ChevronsUp" />
-                        </Button>
-
-                        <Button
-                            Grid.Row="1"
-                            Margin="0"
-                            Padding="2,0"
-                            VerticalAlignment="Stretch"
-                            Background="DarkRed"
-                            Command="{Binding DisadvantageCommand}"
-                            ToolTip.Tip="Roll with Disadvantage"
-                            AutomationProperties.Name="Roll with disadvantage">
-                            <LucideIcon Size="8" Kind="ChevronsDown" />
-                        </Button>
+                            Background="{DynamicResource PanelBorderBrush}" />
                     </Grid>
-                </Grid>
+                </Button>
             </Grid>
+              
         </Grid>
     </Viewbox>
 </UserControl>

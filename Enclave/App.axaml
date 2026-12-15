@@ -10,22 +10,40 @@
             <ResourceDictionary.ThemeDictionaries>
 
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="PanelBackgroundBrush"
-                                    Color="#252525" />
-                    <SolidColorBrush x:Key="PanelHeaderBackgroundBrush"
-                                    Color="#303030" />
-                    <SolidColorBrush x:Key="PanelBorderBrush"
-                                    Color="#505050" />
+                    <Color x:Key="PrimaryColor">#00FF96</Color>
+                    <Color x:Key="PrimaryForegroundColor">#10231C</Color>
+                    <Color x:Key="AccentColor">#60A5FA</Color>
+                    <Color x:Key="MutedForegroundColor">#A8B0AD</Color>
+                    <Color x:Key="DestructiveColor">#F87171</Color>
+
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{DynamicResource PrimaryColor}" />
+                    <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{DynamicResource PrimaryForegroundColor}" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}" />
+                    <SolidColorBrush x:Key="MutedForegroundBrush" Color="{DynamicResource MutedForegroundColor}" />
+                    <SolidColorBrush x:Key="DestructiveBrush" Color="{DynamicResource DestructiveColor}" />
+
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#252525" />
+                    <SolidColorBrush x:Key="PanelHeaderBackgroundBrush" Color="#303030" />
+                    <SolidColorBrush x:Key="PanelBorderBrush" Color="#505050" />
                     <Color x:Key="IconStrokeColor">#EDEDED</Color>
                 </ResourceDictionary>
 
                 <ResourceDictionary x:Key="Light">
-                    <SolidColorBrush x:Key="PanelBackgroundBrush"
-                                    Color="#FAFAFA" />
-                    <SolidColorBrush x:Key="PanelHeaderBackgroundBrush"
-                                    Color="#EFEFEF" />
-                    <SolidColorBrush x:Key="PanelBorderBrush"
-                                    Color="#B8B8B8" />
+                    <Color x:Key="PrimaryColor">#00804B</Color>
+                    <Color x:Key="PrimaryForegroundColor">#FFFFFF</Color>
+                    <Color x:Key="AccentColor">#1D4ED8</Color>
+                    <Color x:Key="MutedForegroundColor">#59635E</Color>
+                    <Color x:Key="DestructiveColor">#B91C1C</Color>
+
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{DynamicResource PrimaryColor}" />
+                    <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{DynamicResource PrimaryForegroundColor}" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}" />
+                    <SolidColorBrush x:Key="MutedForegroundBrush" Color="{DynamicResource MutedForegroundColor}" />
+                    <SolidColorBrush x:Key="DestructiveBrush" Color="{DynamicResource DestructiveColor}" />
+
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FAFAFA" />
+                    <SolidColorBrush x:Key="PanelHeaderBackgroundBrush" Color="#EFEFEF" />
+                    <SolidColorBrush x:Key="PanelBorderBrush" Color="#B8B8B8" />
                     <Color x:Key="IconStrokeColor">#242424</Color>
                 </ResourceDictionary>
 
